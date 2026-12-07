@@ -1,0 +1,19 @@
+[package]
+name = "mm-server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mm-log = { version = "0.1.0", path = "../mm-log" }
+mm-protocol = { version = "0.1.0", path = "../mm-protocol" }
+mm-net = { version = "0.1.0", path = "../mm-net" }
+mm-sim = { version = "0.1.0", path = "../mm-sim" }
+thiserror = "2"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }

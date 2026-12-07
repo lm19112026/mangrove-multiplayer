@@ -1,0 +1,6 @@
+# macOS cross build for the Windows DLL (the gnullvm target keeps Rust's
+# thread-locals in static TLS, as the MSVC target does). The linker script
+# drives Homebrew clang + lld against the Homebrew mingw-w64 runtime; it is a
+# copy of Mangrove's `tools/macos/gnullvm-cc.sh`.
+[target.x86_64-pc-windows-gnullvm]
+linker = "tools/macos/gnullvm-cc.sh"

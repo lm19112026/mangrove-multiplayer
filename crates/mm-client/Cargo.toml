@@ -1,0 +1,26 @@
+[package]
+name = "mm-client"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# cdylib: the mm_client.dll Mangrove loads. rlib: the unit tests.
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+mangrove-mp-api = { version = "0.1.0", path = "../mangrove-mp-api" }
+mm-game = { version = "0.1.0", path = "../mm-game", features = ["scan-win32"] }
+mm-log = { version = "0.1.0", path = "../mm-log" }
+mm-protocol = { version = "0.1.0", path = "../mm-protocol" }
+mm-net = { version = "0.1.0", path = "../mm-net" }
+mm-sim = { version = "0.1.0", path = "../mm-sim" }
+crossbeam-channel = "0.5"
+
+[dev-dependencies]
+mm-server = { version = "0.1.0", path = "../mm-server" }
+mm-bot = { version = "0.1.0", path = "../mm-bot" }
